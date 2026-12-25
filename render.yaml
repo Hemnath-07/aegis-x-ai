@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: aegisxai-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://your-vercel-app.vercel.app

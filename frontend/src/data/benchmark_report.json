@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-12-16T14:11:46.700180+00:00",
+  "data_source": "CIC-IDS2017 / UNSW-NB15 Aligned Generator",
+  "total_samples": 12000,
+  "train_samples": 9600,
+  "test_samples": 2400,
+  "active_model": "XGBoost",
+  "zero_day_model": "IsolationForest (Benign-Only)",
+  "confidence_threshold": 0.75,
+  "selected_features": [
+    "Destination Port",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Fwd IAT Mean",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "PSH Flag Count",
+    "RST Flag Count",
+    "Init_Win_bytes_forward",
+    "Active Mean"
+  ],
+  "removed_low_variance_features": [
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "CWE Flag Count",
+    "ECE Flag Count"
+  ],
+  "class_names": [
+    "BENIGN",
+    "Botnet",
+    "BruteForce",
+    "DDoS",
+    "PortScan",
+    "WebAttack"
+  ],
+  "class_distribution": {
+    "BENIGN": 5040,
+    "Botnet": 960,
+    "BruteForce": 1200,
+    "DDoS": 2160,
+    "PortScan": 1680,
+    "WebAttack": 960
+  },
+  "model_benchmarks": [
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9996,
+      "macro_f1": 0.9995,
+      "recall": 0.9998,
+      "fpr": 0.001,
+      "inference_ms": 0.551
+    },
+    {
+      "model": "LightGBM",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "inference_ms": 0.316
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9996,
+      "macro_f1": 0.9995,
+      "recall": 0.9991,
+      "fpr": 0.0,
+      "inference_ms": 3.926
+    }
+  ],
+  "xai_comparison": {
+    "SHAP": {
+      "fidelity": 1.0,
+      "stability": 0.8135,
+      "sparsity": 0.3729,
+      "latency_ms": 0.609
+    },
+    "LIME": {
+      "fidelity": 0.7118,
+      "stability": 0.5931,
+      "sparsity": 0.0233,
+      "latency_ms": 7.042
+    }
+  },
+  "global_feature_importance": [
+    {
+      "feature": "Fwd Packet Length Mean",
+      "mean_abs_shap": 0.6247,
+      "xgb_gain": 0.06853
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "mean_abs_shap": 0.62438,
+      "xgb_gain": 0.08664
+    },
+    {
+      "feature": "Destination Port",
+      "mean_abs_shap": 0.48156,
+      "xgb_gain": 0.09244
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "mean_abs_shap": 0.47777,
+      "xgb_gain": 0.20554
+    },
+    {
+      "feature": "PSH Flag Count",
+      "mean_abs_shap": 0.44446,
+      "xgb_gain": 0.04402
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "mean_abs_shap": 0.42135,
+      "xgb_gain": 0.04099
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "mean_abs_shap": 0.34984,
+      "xgb_gain": 0.13746
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "mean_abs_shap": 0.32324,
+      "xgb_gain": 0.04591
+    },
+    {
+      "feature": "RST Flag Count",
+      "mean_abs_shap": 0.24523,
+      "xgb_gain": 0.01482
+    },
+    {
+      "feature": "Flow Packets/s",
+      "mean_abs_shap": 0.18727,
+      "xgb_gain": 0.0033
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "mean_abs_shap": 0.18619,
+      "xgb_gain": 0.04542
+    },
+    {
+      "feature": "Init_Win_bytes_forward",
+      "mean_abs_shap": 0.15585,
+      "xgb_gain": 0.0323
+    },
+    {
+      "feature": "SYN Flag Count",
+      "mean_abs_shap": 0.12397,
+      "xgb_gain": 0.10871
+    },
+    {
+      "feature": "Flow Duration",
+      "mean_abs_shap": 0.11506,
+      "xgb_gain": 0.00341
+    },
+    {
+      "feature": "Active Mean",
+      "mean_abs_shap": 0.11456,
+      "xgb_gain": 0.00338
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "BENIGN",
+      "Botnet",
+      "BruteForce",
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+    ],
+    "matrix": [
+      [
+        1007,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        192,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        240,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        432,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        336,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        192
+      ]
+    ]
+  },
+  "retrain_count": 2,
+  "last_retrained_at": "2026-12-16T14:57:36.216544+00:00",
+  "feedback_samples_incorporated": 2
+}

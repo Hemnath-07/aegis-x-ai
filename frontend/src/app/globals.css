@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 25% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 160 84% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 25% 92%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 214 20% 93%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 214 25% 91%;
+    --accent-foreground: 222 47% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 85%;
+    --input: 214 20% 85%;
+    --ring: 160 84% 36%;
+    --radius: 0.65rem;
+    --cyber-hex: #10b981;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+    --card: 222 44% 9%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 44% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 160 84% 44%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 13%;
+    --muted-foreground: 215 20% 62%;
+    --accent: 217 33% 16%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 28% 17%;
+    --input: 217 28% 18%;
+    --ring: 160 84% 44%;
+    --cyber-hex: #10b981;
+  }
+
+  [data-accent="emerald"] {
+    --primary: 160 84% 42%;
+    --ring: 160 84% 42%;
+    --cyber-hex: #10b981;
+  }
+
+  [data-accent="cyan"] {
+    --primary: 189 94% 43%;
+    --ring: 189 94% 43%;
+    --cyber-hex: #06b6d4;
+  }
+
+  [data-accent="crimson"] {
+    --primary: 350 89% 58%;
+    --ring: 350 89% 58%;
+    --cyber-hex: #f43f5e;
+  }
+
+  [data-accent="amber"] {
+    --primary: 38 92% 50%;
+    --ring: 38 92% 50%;
+    --cyber-hex: #f59e0b;
+  }
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subtle tactical grid backdrop in dark mode */
+.dark body {
+  background-image: radial-gradient(
+      circle at 15% 10%,
+      color-mix(in srgb, var(--cyber-hex) 10%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 90%,
+      rgba(56, 189, 248, 0.06),
+      transparent 40%
+    );
+  background-attachment: fixed;
+}
